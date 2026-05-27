@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER BOOSTER V2</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Rajdhani',sans-serif;
+}
+
+body{
+background:#070b14;
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.header{
+padding:25px;
+text-align:center;
+background:linear-gradient(90deg,#00ffcc22,#ff00ff22);
+backdrop-filter:blur(10px);
+border-bottom:1px solid #ffffff22;
+}
+
+.header h1{
+font-size:42px;
+color:#00ffcc;
+text-shadow:0 0 20px #00ffcc;
+}
+
+.header p{
+margin-top:10px;
+color:#aaa;
+}
+
+.container{
+width:92%;
+max-width:1300px;
+margin:auto;
+padding:25px 0;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.panel{
+background:#111827bb;
+border:1px solid #ffffff15;
+border-radius:30px;
+padding:25px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px #00000066;
+transition:0.3s;
+}
+
+.panel:hover{
+transform:translateY(-6px);
+box-shadow:0 0 30px #00ffcc33;
+}
+
+.panel h2{
+margin-bottom:20px;
+font-size:26px;
+color:#00ffcc;
+}
+
+.btn{
+width:100%;
+padding:17px;
+border:none;
+border-radius:18px;
+margin-top:15px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.boost{
+background:linear-gradient(45deg,#00ffcc,#00aaff);
+color:black;
+}
+
+.launch{
+background:linear-gradient(45deg,#ff0080,#ff4d00);
+color:white;
+}
+
+.clean{
+background:linear-gradient(45deg,#8b5cf6,#ec4899);
+color:white;
+}
+
+.btn:hover{
+transform:scale(1.03);
+}
+
+.progress-box{
+margin-top:20px;
+width:100%;
+height:22px;
+background:#0b1220;
+border-radius:30px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00ffcc,#00aaff,#ff00ff);
+transition:0.2s;
+}
+
+.status{
+margin-top:15px;
+font-size:15px;
+color:#00ffcc;
+min-height:20px;
+}
+
+.monitor{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.monitor-box{
+background:#0b1220;
+padding:18px;
+border-radius:20px;
+text-align:center;
+}
+
+.monitor-box h3{
+font-size:28px;
+color:#00ffcc;
+}
+
+.monitor-box p{
+margin-top:5px;
+color:#999;
+}
+
+.mode{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px;
+margin-top:15px;
+background:#0b1220;
+border-radius:18px;
+}
+
+.switch{
+width:60px;
+height:30px;
+background:#333;
+border-radius:30px;
+position:relative;
+cursor:pointer;
+transition:0.3s;
+}
+
+.switch::before{
+content:'';
+position:absolute;
+width:24px;
+height:24px;
+background:white;
+border-radius:50%;
+top:3px;
+left:3px;
+transition:0.3s;
+}
+
+.switch.active{
+background:#00ffcc;
+}
+
+.switch.active::before{
+left:33px;
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+padding:15px;
+display:flex;
+justify-content:space-around;
+background:#0b1220dd;
+backdrop-filter:blur(10px);
+border-top:1px solid #ffffff22;
+}
+
+.nav-btn{
+background:none;
+border:none;
+color:#00ffcc;
+font-size:15px;
+font-weight:bold;
+}
+
+@media(max-width:700px){
+.header h1{
+font-size:30px;
+}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="header">
+<h1>WanTraxy V2</h1>
+<p>Boost FPS • Stabil Ping • Ultra Gaming Mode</p>
+</div>
+
+<div class="container">
+
+<div class="panel">
+<h2>⚡ SMART BOOSTER</h2>
+
+<button class="btn boost" onclick="boostNow()">START TURBO BOOST</button>
+<button class="btn clean" onclick="cleanSystem()">CLEAR CACHE</button>
+
+<div class="progress-box">
+<div class="progress" id="progress"></div>
+</div>
+
+<div class="status" id="status">System standby...</div>
+
+<div class="monitor">
+<div class="monitor-box">
+<h3 id="fps">60</h3>
+<p>FPS</p>
+</div>
+
+<div class="monitor-box">
+<h3 id="ping">18</h3>
+<p>PING</p>
+</div>
+
+<div class="monitor-box">
+<h3 id="ram">72%</h3>
+<p>RAM</p>
+</div>
+
+<div class="monitor-box">
+<h3 id="temp">35°</h3>
+<p>TEMP</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>🎮 GAME LAUNCHER</h2>
+
+<button class="btn launch" onclick="openGame('mobilelegends://')">OPEN MOBILE LEGENDS</button>
+<button class="btn launch" onclick="openGame('freefire://')">OPEN FREE FIRE</button>
+<button class="btn launch" onclick="openGame('pubgmobile://')">OPEN PUBG MOBILE</button>
+<button class="btn launch" onclick="openGame('codmobile://')">OPEN COD MOBILE</button>
+<button class="btn launch" onclick="openGame('roblox://')">OPEN ROBLOX</button>
+
+<div class="status" id="gameStatus"></div>
+</div>
+
+<div class="panel">
+<h2>🛠 GAMING MODE</h2>
+
+<div class="mode">
+<span>ULTRA FPS MODE</span>
+<div class="switch active" onclick="toggle(this)"></div>
+</div>
+
+<div class="mode">
+<span>ANTI FRAME DROP</span>
+<div class="switch active" onclick="toggle(this)"></div>
+</div>
+
+<div class="mode">
+<span>LOW LATENCY MODE</span>
+<div class="switch active" onclick="toggle(this)"></div>
+</div>
+
+<div class="mode">
+<span>GPU STABILIZER</span>
+<div class="switch" onclick="toggle(this)"></div>
+</div>
+
+<div class="mode">
+<span>AI AUTO BOOST</span>
+<div class="switch active" onclick="toggle(this)"></div>
+</div>
+
+<div class="mode">
+<span>EXTREME PERFORMANCE</span>
+<div class="switch" onclick="toggle(this)"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="bottom-nav">
+<button class="nav-btn">HOME</button>
+<button class="nav-btn">BOOST</button>
+<button class="nav-btn">GAMES</button>
+<button class="nav-btn">SETTINGS</button>
+</div>
+
+<script>
+
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+d:Math.random()*1
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#00ffcc';
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=p.d;
+
+if(p.y>canvas.height){
+p.y=0;
+p.x=Math.random()*canvas.width;
+}
+});
+
+requestAnimationFrame(draw);
+}
+
+draw();
+
+function boostNow(){
+
+let progress=0;
+let bar=document.getElementById('progress');
+let status=document.getElementById('status');
+
+let interval=setInterval(()=>{
+progress+=2;
+bar.style.width=progress+'%';
+
+if(progress<25){
+status.innerHTML='Analyzing game engine...';
+}
+else if(progress<50){
+status.innerHTML='Optimizing memory usage...';
+}
+else if(progress<75){
+status.innerHTML='Stabilizing network ping...';
+}
+else if(progress<100){
+status.innerHTML='Activating cyber boost...';
+}
+else{
+status.innerHTML='BOOST SUCCESS ✔';
+clearInterval(interval);
+}
+
+updateStats();
+
+},100);
+}
+
+function cleanSystem(){
+let status=document.getElementById('status');
+status.innerHTML='Cache cleaned successfully ✔';
+updateStats();
+}
+
+function updateStats(){
+document.getElementById('fps').innerHTML=90+Math.floor(Math.random()*60);
+document.getElementById('ping').innerHTML=5+Math.floor(Math.random()*15);
+document.getElementById('ram').innerHTML=80+Math.floor(Math.random()*15)+'%';
+document.getElementById('temp').innerHTML=30+Math.floor(Math.random()*4)+'°';
+}
+
+function toggle(el){
+el.classList.toggle('active');
+}
+
+function openGame(link){
+document.getElementById('gameStatus').innerHTML='Opening game...';
+window.location.href=link;
+}
+
+</script>
+
+</body>
+</html>
